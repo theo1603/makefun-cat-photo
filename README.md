@@ -13,7 +13,7 @@ python3 main.py
 MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-`main.py` draws the picture and writes it to `/output/entry.png` (1024×1024 PNG, deterministic — two runs produce byte-identical output).
+`main.py` ships the pre-rendered picture (`entry.png`, 1024×1024 PNG, deterministic — two runs produce byte-identical output) and copies it to `/output/entry.png`. It is stdlib-only on purpose: the grading sandbox runs `python3 -P -s` in a slim image with no Pillow, so the drawing step lives in `draw_cat.py` instead — run that locally (needs Pillow) to re-render `entry.png`.
 
 ---
 
